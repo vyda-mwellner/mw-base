@@ -1,0 +1,21 @@
+.tb-bar {
+  margin-block-start: var(--vl-space-4);
+}
+
+.tb-facts {
+  margin-block-end: var(--vl-space-2);
+  font-size: 0.85rem;
+}
+
+// As on the Markdown tool: the menu parts go a size down, the text is what counts.
+.gm-hint {
+  font-size: 0.75rem;
+}
+
+.gm-btn-sm {
+  font-size: 1rem;
+}
+
+.gm-plaque {
+  font-size: 1.15rem;
+}

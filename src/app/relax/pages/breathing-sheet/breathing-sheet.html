@@ -1,0 +1,34 @@
+<div class="br-main">
+  <div class="br-field">
+    <svg class="br-stage" viewBox="-80 -44 160 120" aria-hidden="true">
+      <circle class="br-ring" r="34" />
+      <circle class="br-lung" [attr.r]="radius()" />
+      @if (running()) {
+        <text class="br-count">{{ step().count }}</text>
+      }
+    </svg>
+    <div class="br-readout" role="status">
+      <p class="br-label">{{ label() }}</p>
+      <p class="br-left">{{ left() }}</p>
+    </div>
+  </div>
+  <div class="br-patterns" role="group" aria-label="Atemmuster">
+    @for (each of patterns(); track each.pattern.id) {
+      <button
+        type="button"
+        class="gm-btn gm-btn-sm br-pattern"
+        [attr.aria-pressed]="each.chosen"
+        [attr.aria-keyshortcuts]="each.key"
+        [disabled]="running()"
+        (click)="pattern.set(each.pattern)"
+      >
+        <span>{{ each.pattern.label }}</span>
+        <span>{{ each.beat }}</span>
+      </button>
+    }
+  </div>
+  <button type="button" class="gm-btn gm-btn-primary" aria-keyshortcuts="q" (click)="toggle()">
+    {{ action() }}
+  </button>
+  <p class="gm-hint">{{ pattern().hint }} Der Kreis gibt den Takt vor, das Rauschen auch.</p>
+</div>

@@ -1,0 +1,50 @@
+.ra-field {
+  --ra-tone: var(--gm-muted);
+
+  display: grid;
+  justify-items: center;
+  gap: var(--vl-space-2);
+  margin-block: var(--vl-space-4);
+  padding: var(--vl-space-5) var(--vl-space-4) var(--vl-space-4);
+  border: 2px solid var(--gm-frame);
+  background: #0b1220;
+  box-shadow: 4px 4px 0 var(--vl-edge);
+  font-family: var(--vl-font-pixel);
+
+  &[data-kind='on'] {
+    --ra-tone: var(--gm-accent);
+  }
+
+  &[data-kind='paused'] {
+    --ra-tone: var(--vl-warning);
+  }
+}
+
+.ra-headline {
+  margin: 0;
+  color: var(--ra-tone);
+  font-size: 1.5rem;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.ra-clock {
+  margin: 0;
+  color: var(--vl-light);
+  font-size: 4.5rem;
+  line-height: 0.9;
+  text-shadow: 3px 3px 0 var(--vl-edge);
+}
+
+.ra-line {
+  margin: 0;
+  color: var(--gm-muted);
+  font-size: 1.1rem;
+}
+
+.ra-bar {
+  --gm-bar-color: var(--ra-tone);
+
+  justify-self: stretch;
+  margin-block-start: var(--vl-space-2);
+}

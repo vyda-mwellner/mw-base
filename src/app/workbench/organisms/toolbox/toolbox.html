@@ -1,0 +1,46 @@
+<h1 class="wb-tool-title">Werkzeug</h1>
+<p class="gm-hint">
+  JWT, Zeitstempel, Datum, JSON, Base64 oder URL einfügen, darunter steht alles, was sich daraus lesen lässt.
+  Die Signatur eines JWT wird nicht geprüft.
+</p>
+
+<textarea
+  #input
+  class="wb-tool-input"
+  spellcheck="false"
+  aria-label="Eingabe"
+  aria-keyshortcuts="q"
+  placeholder='eyJhbGciOi... · 1764331200 · 28.11.2026 14:00 · {"a":1} · cGFzc3dvcnQ='
+  [value]="text()"
+  (input)="text.set(input.value)"
+></textarea>
+
+<div class="tb-bar">
+  <button
+    type="button"
+    class="gm-btn gm-btn-sm"
+    aria-keyshortcuts="u"
+    [disabled]="task.busy()"
+    (click)="copyUuid()"
+  >
+    Neue UUID kopieren
+  </button>
+</div>
+
+@for (reading of readings(); track reading.title) {
+  <h2 class="gm-plaque">{{ reading.title }}</h2>
+  @if (reading.facts.length > 0) {
+    <dl class="wb-record tb-facts">
+      @for (fact of reading.facts; track fact.label) {
+        <dt>{{ fact.label }}</dt>
+        <dd>{{ fact.value }}</dd>
+      }
+    </dl>
+  }
+  <div class="wb-copy">
+    <pre class="wb-log">{{ reading.text }}</pre>
+    <button type="button" class="gm-btn gm-btn-sm" [disabled]="task.busy()" (click)="copy(reading)">
+      Kopieren
+    </button>
+  </div>
+}

@@ -1,0 +1,47 @@
+<div class="ra-field" role="status" [attr.data-kind]="view().kind">
+  <p class="ra-headline">{{ view().headline }}</p>
+  <p class="ra-clock">{{ view().clock }}</p>
+  <p class="ra-line">{{ view().line }}</p>
+  <span class="gm-bar ra-bar" [style.--gm-fill]="view().fill"></span>
+</div>
+
+@if (state.on()) {
+  <button type="button" class="gm-btn gm-btn-primary" aria-keyshortcuts="q" (click)="state.stop()">
+    Ausschalten
+  </button>
+  <p class="gm-hint">
+    Das Radio spielt, solange du im Büro bist. Gehst du raus, pausiert es und die Zeit bleibt stehen.
+  </p>
+} @else {
+  <form class="gm-form" data-enter="einschalten" (submit)="start(); $event.preventDefault()">
+    <label class="gm-row gm-field">
+      <span class="gm-label">Sender</span>
+      <select class="gm-dial" aria-keyshortcuts="e" (change)="pick($any($event.target).value)">
+        @for (each of stations; track each.id) {
+          <option [value]="each.id" [selected]="each === station()">{{ each.label }}</option>
+        }
+      </select>
+    </label>
+    <label class="gm-row gm-field">
+      <span class="gm-label">Dauer</span>
+      <select class="gm-dial" aria-keyshortcuts="r" (change)="minutes.set(+$any($event.target).value)">
+        @for (each of durations; track each) {
+          <option [value]="each" [selected]="each === minutes()">{{ each }} Min.</option>
+        }
+      </select>
+    </label>
+    <button
+      type="submit"
+      class="gm-btn gm-btn-primary"
+      aria-keyshortcuts="q"
+      [disabled]="task.busy()"
+      [attr.aria-busy]="task.busy()"
+    >
+      Einschalten
+    </button>
+  </form>
+  <p class="gm-hint">
+    Ein Sender läuft als Schleife für die gewählte Zeit, auch wenn die App im Hintergrund ist. Gehört wird er
+    nur im Büro.
+  </p>
+}
